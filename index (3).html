@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>じぶんの強み発見｜オリジナル診断</title>
+<style>
+:root{--ink:#17243a;--muted:#65738a;--line:#e4e9f1;--bg:#f5f7fb;--card:#fff;--accent:#5367d9;--accent2:#18a58b;--soft:#eef0ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:920px;margin:auto;padding:24px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.brand{font-weight:800;letter-spacing:.02em}.tag{font-size:.78rem;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+.hero{background:linear-gradient(135deg,#273b79,#586bd8 65%,#8b7be8);color:white;border-radius:26px;padding:clamp(26px,6vw,54px);box-shadow:0 16px 40px #34458b22}
+.eyebrow{font-size:.8rem;letter-spacing:.13em;opacity:.85;font-weight:700}.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.2;margin:12px 0}.hero p{max-width:650px;color:#eef0ff;margin:0 0 24px}
+.btn{border:0;border-radius:13px;padding:13px 20px;font-weight:750;transition:.15s}.btn:focus-visible,button:focus-visible{outline:3px solid #f3b84b;outline-offset:3px}.primary{background:var(--accent);color:white}.hero .primary{background:white;color:#34458b}.secondary{background:#eef1f7;color:var(--ink)}.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn:hover{transform:translateY(-1px);filter:brightness(.98)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.mini{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px}.mini b{display:block;font-size:1rem}.mini span{color:var(--muted);font-size:.87rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 8px 28px #25375a08}.hidden{display:none!important}
+.note{font-size:.88rem;color:var(--muted)}.section-title{font-size:1.35rem;margin:0 0 8px}.progress-head{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem;margin:0 0 9px}.track{height:9px;background:#e9edf5;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--accent),#8c7ce7);width:0;transition:width .25s}
+.qnum{color:var(--accent);font-weight:800;font-size:.9rem;margin-top:26px}.question{font-size:clamp(1.25rem,3vw,1.65rem);font-weight:750;line-height:1.45;margin:10px 0 24px;min-height:3em}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.choice{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 5px;text-align:center;color:var(--ink);min-height:88px}.choice strong{display:block;font-size:1.35rem;color:var(--accent)}.choice small{display:block;font-size:.72rem;color:var(--muted);line-height:1.35}.choice[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 2px #5367d922}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:26px}.actions button{min-width:110px}
+.name-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.name-row input{flex:1;min-width:180px;border:1px solid var(--line);border-radius:12px;padding:12px}
+.result-head{text-align:center;padding:22px 10px 30px}.result-head .kicker{color:var(--accent);font-weight:800}.result-head h2{font-size:clamp(1.9rem,5vw,2.7rem);margin:5px 0}.topfive{display:grid;gap:12px}.rank{display:grid;grid-template-columns:48px 1fr auto;gap:13px;align-items:center;border:1px solid var(--line);border-radius:15px;padding:14px}.rank:first-child{background:#f5f4ff;border-color:#dcd8ff}.medal{width:42px;height:42px;border-radius:13px;background:#eef0ff;color:#4e5ed0;display:grid;place-items:center;font-weight:850}.rank h3{margin:0;font-size:1.02rem}.rank p{margin:2px 0 0;color:var(--muted);font-size:.84rem}.score{font-weight:850;font-size:1.15rem;color:var(--accent)}
+.bar{height:7px;background:#edf0f5;border-radius:99px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#5367d9,#19a58b);border-radius:99px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.detail{border:1px solid var(--line);border-radius:16px;padding:16px}.detail h3{margin:0 0 6px}.detail p{margin:0;color:var(--muted);font-size:.9rem}.detail .scoreline{font-size:.8rem;color:var(--accent);font-weight:800;margin-bottom:4px}
+.allstrengths{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:18px}.allitem{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;background:#f8f9fc;border-radius:10px;font-size:.88rem}.allitem b{color:var(--accent)}
+footer{margin-top:26px;color:var(--muted);font-size:.78rem;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.scale{gap:5px}.choice{padding:10px 2px;min-height:82px}.choice small{font-size:.65rem}.details,.allstrengths{grid-template-columns:1fr}.rank{grid-template-columns:40px 1fr auto}.medal{width:36px;height:36px}}
+@media print{body{background:white}.wrap{max-width:none;padding:0}.top,#intro,#quiz,.result-actions,footer{display:none!important}#results{display:block!important}.panel{box-shadow:none;border:0;padding:0}.detail,.rank{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">✦ じぶんの強み発見</div><div class="tag">オリジナル自己理解診断</div></div>
+  <section id="intro">
+    <div class="hero">
+      <div class="eyebrow">DISCOVER YOUR STRENGTHS</div>
+      <h1>あなたの中にある、<br>まだ知らない強みを。</h1>
+      <p>ふだんの考え方や行動について答えると、20種類の強みの傾向をランキングで表示します。結果を、自分らしい学び方・人との関わり方・これからの選択を考えるヒントにしましょう。</p>
+      <button class="btn primary" id="startBtn">診断をはじめる　→</button>
+    </div>
+    <div class="grid">
+      <div class="mini"><b>20種類の強み</b><span>行動・思考・人との関わりなどを多面的に確認</span></div>
+      <div class="mini"><b>約8〜12分</b><span>全60問。直感に近い回答で進められます</span></div>
+      <div class="mini"><b>結果を詳しく解説</b><span>上位の強みと、活用のヒントを表示</span></div>
+    </div>
+    <div class="panel">
+      <h2 class="section-title">診断を受ける前に</h2>
+      <ul>
+        <li>「こうありたい自分」ではなく、普段の自分に近いものを選んでください。</li>
+        <li>正解・不正解はありません。迷ったら、より近い方を選びましょう。</li>
+        <li>結果は能力や人間性の優劣を示すものではありません。状況や経験によって変化します。</li>
+      </ul>
+      <p class="note">この診断は自己理解を支援するためのオリジナル簡易ツールです。Gallup社のCliftonStrengthsとは別のもので、同等の妥当性・信頼性を持つと確認された心理検査ではありません。</p>
+      <p class="note">回答はこのブラウザ内で処理され、外部サーバーには送信されません。ページを閉じると回答は消去されます。</p>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel hidden">
+    <div class="progress-head"><span id="progressLabel">質問 1 / 60</span><span id="percent">2%</span></div>
+    <div class="track"><div class="fill" id="progressFill"></div></div>
+    <div class="qnum" id="qnum">QUESTION 01</div>
+    <div class="question" id="questionText"></div>
+    <div class="scale" id="scale"></div>
+    <div class="actions"><button class="btn ghost" id="backBtn">← 戻る</button><button class="btn primary" id="nextBtn" disabled>次へ →</button></div>
+    <p class="note" style="margin-top:18px">回答に迷ったときは、最近の自分の行動を思い出して選んでください。</p>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="panel">
+      <div class="result-head">
+        <div class="kicker">YOUR STRENGTHS PROFILE</div>
+        <h2 id="resultTitle">あなたの強み TOP5</h2>
+        <p class="note">回答から見えた、あなたの強みの傾向です。</p>
+      </div>
+      <div id="topfive" class="topfive"></div>
+      <div style="margin-top:28px">
+        <h2 class="section-title">上位の強みを深掘りする</h2>
+        <p class="note">強みは、使う場面や程度によって長所にも課題にもなります。説明を読み、自分の経験と照らし合わせてみましょう。</p>
+        <div id="details" class="details"></div>
+      </div>
+      <div style="margin-top:28px">
+        <h2 class="section-title">20種類すべての結果</h2>
+        <p class="note">数値は回答傾向を比較しやすくするための目安です。</p>
+        <div id="allstrengths" class="allstrengths"></div>
+      </div>
+      <div class="result-actions actions" style="margin-top:28px">
+        <button class="btn secondary" id="retryBtn">もう一度診断する</button>
+        <button class="btn primary" id="printBtn">結果を印刷・PDF保存</button>
+      </div>
+    </div>
+  </section>
+  <footer>じぶんの強み発見｜自己理解のためのオリジナル診断<br>診断結果は固定的なラベルではなく、自分を知るための一つの手がかりです。</footer>
+</div>
+<script>
+const strengths = [
+{id:"empathy",name:"共感力",group:"人との関わり",desc:"相手の表情や言葉の背景にある気持ちを想像し、理解しようとする傾向です。",good:"相談を受ける、相手の立場に立って考える、安心して話せる雰囲気をつくる場面。",watch:"相手を優先しすぎて、自分の気持ちや必要なことを後回しにしないようにしましょう。",try:"相手の話を聞いたあと、「自分はどう感じたか」も言葉にしてみましょう。"},
+{id:"cooperation",name:"協調性",group:"人との関わり",desc:"周囲と歩調を合わせ、共通の目的に向けて協力することを大切にする傾向です。",good:"グループ活動、役割分担、意見の違いを調整する場面。",watch:"全員に合わせようとして、自分の意見を伝えられなくなることがあります。",try:"周囲の意見を聞いたうえで、自分の考えを一つ加えて伝えてみましょう。"},
+{id:"support",name:"支援力",group:"人との関わり",desc:"困っている人に気づき、相手に必要な手助けを考えて行動する傾向です。",good:"仲間のサポート、後輩への助言、チームの準備やフォロー。",watch:"頼まれる前にすべて引き受けず、相手が自分で取り組む機会も大切にしましょう。",try:"「何か手伝おうか」と確認してからサポートしてみましょう。"},
+{id:"relationship",name:"関係構築力",group:"人との関わり",desc:"人とのつながりを育て、信頼関係を少しずつ深めようとする傾向です。",good:"新しい仲間との関係づくり、継続的なチーム活動、相互理解。",watch:"慣れた人間関係に偏らず、新しい出会いにも目を向けましょう。",try:"普段あまり話さない人に、自分から短い挨拶や質問をしてみましょう。"},
+{id:"execution",name:"実行力",group:"行動・達成",desc:"考えたことを具体的な行動に移し、まず一歩を踏み出そうとする傾向です。",good:"課題への着手、イベント準備、アイデアを形にする場面。",watch:"目的や手順を確認せずに進めると、やり直しが増えることがあります。",try:"始める前に「何を達成したら完了か」を一文で決めましょう。"},
+{id:"responsibility",name:"責任感",group:"行動・達成",desc:"引き受けた役割や約束を大切にし、最後まで果たそうとする傾向です。",good:"係活動、チームの役割、期限や約束を守る場面。",watch:"一人で抱え込まず、難しいときは早めに相談することも責任ある行動です。",try:"進み具合を途中で共有し、必要な協力を求めてみましょう。"},
+{id:"challenge",name:"挑戦心",group:"行動・達成",desc:"未知のことや難しそうなことにも関心を持ち、経験を広げようとする傾向です。",good:"新しい役割、未経験の活動、難しい目標に取り組む場面。",watch:"勢いだけで進めず、準備やリスクの確認も忘れないようにしましょう。",try:"少し背伸びすれば届きそうな目標を一つ選び、最初の行動を決めましょう。"},
+{id:"persistence",name:"継続力",group:"行動・達成",desc:"すぐに結果が出なくても、工夫しながら取り組みを続けようとする傾向です。",good:"技能の練習、長期課題、習慣づくりや反復学習。",watch:"方法が合わないときは、続けるだけでなくやり方を変えることも必要です。",try:"小さな達成を記録し、定期的に方法を見直しましょう。"},
+{id:"analysis",name:"分析力",group:"考える力",desc:"情報を整理し、根拠や原因を確かめながら物事を理解しようとする傾向です。",good:"情報の比較、問題の原因探し、データや事実に基づく判断。",watch:"考え続けて行動が遅くならないよう、判断する期限を決めましょう。",try:"結論と、その根拠を一つずつ分けて書き出してみましょう。"},
+{id:"curiosity",name:"探究心",group:"考える力",desc:"「なぜ」「どうして」と問いを持ち、背景や仕組みを深く知ろうとする傾向です。",good:"調べ学習、専門分野の学習、疑問を掘り下げる場面。",watch:"興味が広がりすぎたら、今取り組む問いを絞ると進めやすくなります。",try:"気になったことを一つ選び、信頼できる情報源を二つ以上調べましょう。"},
+{id:"creativity",name:"創造力",group:"考える力",desc:"既存の方法にとらわれず、新しいアイデアや表現を生み出そうとする傾向です。",good:"企画、作品づくり、課題の別解や新しい方法を考える場面。",watch:"アイデアを出すだけで終わらず、実現可能な小さな形にしてみましょう。",try:"いつもの方法を一つ選び、「別のやり方」を三つ考えてみましょう。"},
+{id:"strategy",name:"戦略性",group:"考える力",desc:"目標までの道筋を考え、複数の選択肢から進み方を組み立てる傾向です。",good:"計画づくり、優先順位づけ、複数の方法を比較する場面。",watch:"計画にこだわりすぎず、状況が変わったら柔軟に修正しましょう。",try:"目標に向かう方法を二通り考え、それぞれの利点を比べましょう。"},
+{id:"leadership",name:"リーダーシップ",group:"周囲への働きかけ",desc:"目的を示し、周囲に働きかけながら集団の活動を前に進めようとする傾向です。",good:"チームの方向づけ、役割調整、話し合いの進行。",watch:"自分で決めすぎず、メンバーの意見や得意分野を生かしましょう。",try:"目標を共有したあと、メンバーに意見や役割の希望を聞いてみましょう。"},
+{id:"communication",name:"発信力",group:"周囲への働きかけ",desc:"自分の考えや情報を、相手に伝わる形で言葉にして届けようとする傾向です。",good:"発表、説明、提案、情報共有の場面。",watch:"話すことだけでなく、相手の反応を確かめながら伝えることも大切です。",try:"伝えたいことを「結論・理由・具体例」の順に整理してみましょう。"},
+{id:"persuasion",name:"説得力",group:"周囲への働きかけ",desc:"相手の関心や状況を踏まえ、理由や具体例を用いて納得を促そうとする傾向です。",good:"提案、意見交換、企画の説明や合意形成。",watch:"相手を言い負かすのではなく、異なる意見から学ぶ姿勢を保ちましょう。",try:"自分の主張に加えて、相手が気にしている点にも答えてみましょう。"},
+{id:"decision",name:"決断力",group:"周囲への働きかけ",desc:"必要な情報をもとに選択肢を絞り、決めて動こうとする傾向です。",good:"優先順位の決定、役割選択、時間に限りがある場面。",watch:"急いで決める前に、影響を受ける人や確認すべき情報を考えましょう。",try:"決める基準を二つに絞り、期限を決めて選択してみましょう。"},
+{id:"planning",name:"計画性",group:"自分を整える力",desc:"目標や期限から逆算し、必要な手順や時間を見通そうとする傾向です。",good:"学習計画、行事準備、複数の予定を管理する場面。",watch:"予定どおりに進まないことも想定し、余白をつくりましょう。",try:"大きな課題を、今日できる15分程度の行動に分けてみましょう。"},
+{id:"carefulness",name:"慎重さ",group:"自分を整える力",desc:"行動する前に情報や影響を確かめ、失敗や見落としを減らそうとする傾向です。",good:"確認作業、安全への配慮、重要な判断や準備。",watch:"慎重になりすぎて機会を逃さないよう、確認の範囲と期限を決めましょう。",try:"「必ず確認すること」と「進めながら確認すること」を分けましょう。"},
+{id:"adaptability",name:"適応力",group:"自分を整える力",desc:"状況の変化を受け止め、その場に合った対応を考えようとする傾向です。",good:"予定変更、初めての環境、予想外の出来事への対応。",watch:"周囲に合わせ続けて疲れないよう、自分の優先事項も確認しましょう。",try:"予定が変わったとき、今できる最善の一手を一つ決めましょう。"},
+{id:"growth",name:"向上心",group:"自分を整える力",desc:"今の自分に満足しきらず、学びや経験を通じて成長しようとする傾向です。",good:"振り返り、目標設定、新しい知識や技能の習得。",watch:"他人との比較ではなく、過去の自分からの変化にも目を向けましょう。",try:"最近できるようになったことを一つ記録し、次の小さな目標を決めましょう。"}
+];
+const questions = [
+["empathy","相手の表情や声の調子から、気持ちの変化に気づくことがある。"],
+["empathy","意見が違う相手にも、その人なりの事情があると考える。"],
+["empathy","誰かの話を聞くとき、すぐに判断せず気持ちを理解しようとする。"],
+["cooperation","集団で活動するとき、全体がうまく進む方法を考える。"],
+["cooperation","自分の希望と周囲の希望が違うとき、折り合える方法を探す。"],
+["cooperation","一人で成果を出すより、仲間と協力して達成することに喜びを感じる。"],
+["support","困っている人がいると、できる手助けを考える。"],
+["support","目立たない準備や補助的な役割にも意味があると思う。"],
+["support","相手に必要な支援を考え、頼まれる前に声をかけることがある。"],
+["relationship","初対面の人とも、共通点を見つけて関係をつくろうとする。"],
+["relationship","一度できた人間関係を大切にし、連絡や交流を続ける。"],
+["relationship","相手のことを知るために、自分から質問することがある。"],
+["execution","やるべきことが決まったら、まず行動に移す方だ。"],
+["execution","考え続けるより、小さく試して確かめることが多い。"],
+["execution","必要な作業を見つけたら、自分から取りかかる。"],
+["responsibility","自分が引き受けたことは、最後までやり遂げようとする。"],
+["responsibility","約束や締め切りを守るために、早めに準備する。"],
+["responsibility","自分の行動が周囲に与える影響を意識している。"],
+["challenge","初めてのことでも、成長の機会だと考えて挑戦する。"],
+["challenge","難しそうな目標にも、できる方法を探して取り組む。"],
+["challenge","失敗の可能性があっても、挑戦する価値があると感じることがある。"],
+["persistence","すぐに成果が出なくても、工夫しながら続けられる。"],
+["persistence","苦手なことでも、少しずつ練習を重ねる。"],
+["persistence","途中で難しくなっても、簡単にはあきらめない。"],
+["analysis","情報を見聞きしたとき、根拠があるかを確かめる。"],
+["analysis","複雑な問題を、要素に分けて整理することが得意だ。"],
+["analysis","感覚だけでなく、事実やデータをもとに判断したい。"],
+["curiosity","知らないことに出会うと、詳しく調べたくなる。"],
+["curiosity","物事の結果だけでなく、理由や仕組みに関心がある。"],
+["curiosity","一つの疑問から、関連することも続けて調べることがある。"],
+["creativity","決まった方法以外に、別のやり方がないか考える。"],
+["creativity","新しい組み合わせやアイデアを思いつくことがある。"],
+["creativity","表現やものづくりで、自分なりの工夫を加えたい。"],
+["strategy","目標を達成するために、複数の進め方を考える。"],
+["strategy","限られた時間や条件の中で、効果的な順序を考える。"],
+["strategy","先の展開を予想し、あらかじめ対応を考えることがある。"],
+["leadership","集団の目標や方向性を、周囲に示すことがある。"],
+["leadership","話し合いが止まったとき、次に進むための提案をする。"],
+["leadership","必要なときは、自分から役割を引き受ける。"],
+["communication","自分の考えを、相手に伝わるように説明することができる。"],
+["communication","大切な情報を、必要な人にわかりやすく共有する。"],
+["communication","人前で話すとき、伝える順番や表現を工夫する。"],
+["persuasion","提案するとき、相手にとっての利点も考えて説明する。"],
+["persuasion","自分の意見を、理由や具体例とともに伝える。"],
+["persuasion","意見が異なる相手にも、納得できる接点を探して話す。"],
+["decision","選択肢が複数あるとき、基準を決めて選ぶことができる。"],
+["decision","必要な情報がそろったら、迷い続けずに決断する。"],
+["decision","決めたことについて、結果を引き受ける意識がある。"],
+["planning","期限から逆算して、いつ何をするかを考える。"],
+["planning","大きな目標を、小さな手順に分けて進める。"],
+["planning","予定や持ち物などを事前に確認しておくことが多い。"],
+["carefulness","行動する前に、見落としや問題がないか確認する。"],
+["carefulness","大事なことを決めるとき、複数の情報を確かめる。"],
+["carefulness","急ぐ場面でも、安全や周囲への影響を考える。"],
+["adaptability","予定が変わっても、その状況に合う方法を考えられる。"],
+["adaptability","初めての環境でも、様子を見ながら対応を調整する。"],
+["adaptability","予想外の出来事が起きたとき、気持ちを切り替えて行動する。"],
+["growth","自分の行動を振り返り、次に生かそうとする。"],
+["growth","新しい知識や技能を身につけることが好きだ。"],
+["growth","今より少し成長するための目標を、自分で設定する。"]
+];
+let answers = Array(questions.length).fill(null), index = 0;
+const $ = id => document.getElementById(id);
+const intro=$("intro"), quiz=$("quiz"), results=$("results");
+const labels=[["1","あてはまらない"],["2","あまりあてはまらない"],["3","どちらともいえない"],["4","ややあてはまる"],["5","よくあてはまる"]];
+function showQuestion(){
+ const [sid,q]=questions[index]; $("qnum").textContent=`QUESTION ${String(index+1).padStart(2,"0")}`;
+ $("questionText").textContent=q;$("progressLabel").textContent=`質問 ${index+1} / ${questions.length}`;
+ const pct=Math.round((index+1)/questions.length*100);$("percent").textContent=pct+"%";$("progressFill").style.width=pct+"%";
+ $("scale").innerHTML="";
+ labels.forEach(([n,t],i)=>{const b=document.createElement("button");b.className="choice";b.type="button";b.setAttribute("aria-pressed",answers[index]===i+1?"true":"false");b.innerHTML=`<strong>${n}</strong><small>${t}</small>`;b.addEventListener("click",()=>{answers[index]=i+1;showQuestion()});$("scale").appendChild(b)});
+ $("backBtn").disabled=index===0;$("backBtn").style.opacity=index===0?".4":"1";
+ $("nextBtn").disabled=answers[index]===null;$("nextBtn").textContent=index===questions.length-1?"結果を見る →":"次へ →";
+}
+$("startBtn").onclick=()=>{intro.classList.add("hidden");quiz.classList.remove("hidden");index=0;showQuestion();window.scrollTo(0,0)};
+$("backBtn").onclick=()=>{if(index>0){index--;showQuestion()}};
+$("nextBtn").onclick=()=>{if(answers[index]===null)return;if(index<questions.length-1){index++;showQuestion()}else renderResults()};
+function renderResults(){
+ const totals={};strengths.forEach(s=>totals[s.id]=[]);
+ questions.forEach((q,i)=>totals[q[0]].push(answers[i]));
+ const scored=strengths.map(s=>{const vals=totals[s.id];const avg=vals.reduce((a,b)=>a+b,0)/vals.length;return {...s,raw:avg,score:Math.round((avg-1)*25)}}).sort((a,b)=>b.raw-a.raw||a.name.localeCompare(b.name,"ja"));
+ $("topfive").innerHTML=scored.slice(0,5).map((s,i)=>`<div class="rank"><div class="medal">${i+1}</div><div><h3>${s.name}</h3><p>${s.group}｜${s.desc}</p><div class="bar"><i style="width:${s.score}%"></i></div></div><div class="score">${s.score}</div></div>`).join("");
+ $("details").innerHTML=scored.slice(0,5).map(s=>`<article class="detail"><div class="scoreline">${s.group}｜スコア ${s.score}</div><h3>${s.name}</h3><p>${s.desc}</p><p style="margin-top:9px"><b>生かせる場面：</b>${s.good}</p><p style="margin-top:7px"><b>気をつけたい点：</b>${s.watch}</p><p style="margin-top:7px"><b>伸ばすヒント：</b>${s.try}</p></article>`).join("");
+ $("allstrengths").innerHTML=scored.map((s,i)=>`<div class="allitem"><span>${i+1}. ${s.name}</span><b>${s.score}</b></div>`).join("");
+ intro.classList.add("hidden");quiz.classList.add("hidden");results.classList.remove("hidden");window.scrollTo(0,0);
+}
+$("retryBtn").onclick=()=>{answers=Array(questions.length).fill(null);index=0;results.classList.add("hidden");intro.classList.remove("hidden");window.scrollTo(0,0)};
+$("printBtn").onclick=()=>window.print();
+</script>
+</body>
+</html>
